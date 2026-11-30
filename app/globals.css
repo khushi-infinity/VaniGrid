@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-tight), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+
+  --color-paper: #f7f7f7;
+  --color-void: #000000;
+  --color-charcoal: #111111;
+  --color-graphite: #202020;
+  --color-offwhite: #f4f4f4;
+  --color-muted: #888888;
+}
+
+/**
+ * Two inks. "dark" = dark type on the paper acts (humanity, memory, reminders,
+ * the closing moment). "light" = light type on the black acts (voice, the
+ * hand-off, wayfinding, language). Every copy component reads these, so a whole
+ * act can cross the light with no per-element colour bookkeeping.
+ */
+[data-tone="dark"] {
+  --fg: #0a0a0a;
+  --fg-2: #454545;
+  --fg-3: #6f6f6f;
+  --rule: rgba(0, 0, 0, 0.14);
+  --panel: rgba(255, 255, 255, 0.72);
+  --inv: #ffffff;
+}
+
+[data-tone="light"] {
+  --fg: #f7f7f7;
+  --fg-2: #b6b6b6;
+  --fg-3: #7e7e7e;
+  --rule: rgba(255, 255, 255, 0.16);
+  --panel: rgba(10, 10, 10, 0.72);
+  --inv: #000000;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background-color: #f7f7f7;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #f7f7f7;
+    color: #0a0a0a;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #111111;
+    color: #f7f7f7;
+  }
+
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  /* Indian scripts fall back to the system's Indic families automatically;
+     listing them first keeps ligatures and matras honest. */
+  :lang(kn),
+  :lang(hi),
+  :lang(ta),
+  :lang(te),
+  :lang(ml) {
+    font-family: var(--font-sans), "Noto Sans Kannada", "Kannada Sangam MN",
+      "Noto Sans Devanagari", "Devanagari Sangam MN", "Noto Sans Tamil",
+      "Tamil Sangam MN", "Noto Sans Telugu", "Telugu Sangam MN",
+      "Noto Sans Malayalam", "Malayalam Sangam MN", sans-serif;
+  }
+}
+
+/* ---------- Lenis ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ---------- Type system ---------- */
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.038em;
+    line-height: 0.94;
+    text-wrap: balance;
+    color: var(--fg, inherit);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--fg-3, #8d8d8d);
+  }
+
+  .body-copy {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--fg-2, #9a9a9a);
+    font-weight: 400;
+  }
+
+  .mono-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-3, #767676);
+  }
+
+  .hairline {
+    border-top: 1px solid var(--rule, rgba(255, 255, 255, 0.09));
+  }
+
+  .copy-block {
+    will-change: transform, opacity;
+  }
+
+  .media-grade {
+    filter: grayscale(1) contrast(1.04) brightness(1.02);
+  }
+
+  /* ---------- buttons ---------- */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    border: 1px solid var(--rule);
+    color: var(--fg);
+    padding: 0.85rem 1.4rem;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    transition: background-color 0.35s ease, color 0.35s ease,
+      border-color 0.35s ease;
+  }
+  .cta:hover {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--inv);
+  }
+  .cta-solid {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--inv);
+  }
+  .cta-solid:hover {
+    background: transparent;
+    color: var(--fg);
+  }
+
+  /* ---------- conversation ---------- */
+  .bubble {
+    border: 1px solid var(--rule);
+    background: var(--panel);
+  }
+
+  /* ---------- scrims ---------- */
+  .scrim-paper {
+    background: linear-gradient(
+      to top,
+      #f7f7f7 0%,
+      #f7f7f7 66%,
+      rgba(247, 247, 247, 0.9) 84%,
+      rgba(247, 247, 247, 0) 100%
+    );
+  }
+
+  .scrim-stage {
+    background: linear-gradient(
+      to top,
+      #000 0%,
+      #000 70%,
+      rgba(0, 0, 0, 0.92) 86%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .scrim-b {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.96) 0%,
+      rgba(0, 0, 0, 0.72) 38%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+/* ---------- motion ---------- */
+@keyframes vg-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.pulse-dot {
+  animation: vg-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes vg-wave {
+  0%,
+  100% {
+    transform: scaleY(0.2);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: vg-wave 1.15s ease-in-out infinite;
+}
+
+@keyframes vg-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.vibe-ring {
+  animation: vg-ring 2.6s ease-out infinite;
+}
+
+@keyframes vg-draw {
+  from {
+    stroke-dashoffset: var(--dash, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route-draw {
+  stroke-dasharray: var(--dash, 1200);
+  animation: vg-draw 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot,
+  .wave-bar,
+  .vibe-ring,
+  .route-draw {
+    animation: none;
+  }
+}
+
+/*
+ * On desktop the copy lives in a left column, so the legibility scrim only
+ * needs to cover that column. Masking it out towards the right keeps the 3D
+ * watch crisp instead of washing its lower half into the page.
+ */
+@media (min-width: 768px) {
+  .scrim-paper,
+  .scrim-stage {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 44%,
+      rgba(0, 0, 0, 0.55) 66%,
+      transparent 86%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 44%,
+      rgba(0, 0, 0, 0.55) 66%,
+      transparent 86%
+    );
+  }
+}
